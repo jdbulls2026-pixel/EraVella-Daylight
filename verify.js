@@ -23,6 +23,6 @@ async function verify(repo, discover, read = fetch) {
 module.exports = verify
 if(require.main===module) {
   verify(process.argv[2], ()=>JSON.parse(execFileSync('sprite-env',
-    ['connectors','find','github'], {encoding:'utf8',timeout:10000})))
+    ['connectors','find',process.env.DAYLIGHT_CONNECTOR || 'github'], {encoding:'utf8',timeout:10000})))
     .then(console.log).catch(error=>{console.error(error.message);process.exitCode=1})
 }

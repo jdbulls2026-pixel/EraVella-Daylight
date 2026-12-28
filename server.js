@@ -23,7 +23,7 @@ async function snapshot(repo, gateway, get=fetch) {
 async function start(){
   let data=null
   if(process.env.PUBLIC_REPO){
-    const found=JSON.parse(execFileSync('sprite-env',['connectors','find','github'],{encoding:'utf8',timeout:10000}))
+    const found=JSON.parse(execFileSync('sprite-env',['connectors','find',process.env.DAYLIGHT_CONNECTOR || 'github'],{encoding:'utf8',timeout:10000}))
     if(found.match!=='connected')throw Error('Connect GitHub first')
     data=await snapshot(process.env.PUBLIC_REPO,found.connector.gateway_base_url)
     console.log('Gateway verified',data.repo,data.tasks.length,'issues',data.order.length,'in first hour')

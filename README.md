@@ -37,3 +37,5 @@ The server reads metadata and the first page of 30 open issues once per process 
 ## Verify the running service
 
 Inside the Sprite, run `node verify.js OWNER/REPO` with the public issue repository. It compares a fresh read through the GitHub connector with the running service on port 8080. Offline, restricted, empty and stale snapshots fail. If issues changed after startup, restart the service before retrying.
+
+For a custom GitHub API connector named daylight-github, set DAYLIGHT_CONNECTOR=daylight-github on both the service and verify.js. Confirm the discovered gateway points to the intended connector. Configure the GitHub API base URL https://api.github.com and Bearer authentication in Fly. Use a fine-grained token with public read-only access, stored only in Fly's connector settings.
