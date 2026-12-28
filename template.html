@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>EraVella Daylight</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f6ef;color:#173b37;font:16px Arial,sans-serif;max-width:1130px;padding:0 25px 50px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:81px;font-size:21px;letter-spacing:-.6px}b{font-weight:700}button,select,input{font:inherit;color:inherit;border:1px solid #ced7cf;background:#fff;border-radius:12px;padding:11px;cursor:pointer}button:hover{background:#e5efe8}button.on,.primary{background:#164940;color:white;border-color:#164940}.primary:hover{background:#256458}nav{gap:2px;background:#e5eae3;padding:4px;border-radius:12px}nav button{font:bold 13px Arial;background:none;padding:8px 13px;border:0;border-radius:9px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(#ffc298,#ffe1ae);padding:40px 38px;min-height:217px}.hero svg{position:absolute;right:0;bottom:0;height:100%;mask-image:linear-gradient(90deg,transparent,#000 32%);z-index:-1}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#ffe7c1 20%,transparent 65%);z-index:0}.hero div{position:relative}h1{font:normal clamp(42px,5vw,63px)/1 Georgia;letter-spacing:-2px;margin:14px 0}small,label{font:bold 12px Arial;letter-spacing:1.3px;text-transform:uppercase}main{display:grid;grid-template-columns: .85fr 1.25fr;gap:22px;margin-top:22px}section{background:white;padding:26px;border-radius:23px;border:1px solid #e1e5dc;min-width:0}h2{font:normal 29px Georgia;margin:0 0 17px}p,footer{font-size:14px;color:#526a63;line-height:1.55}form{display:flex;gap:7px}input{width:100%;min-width:0;cursor:text}.row{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #ebede8;line-height:1.4;overflow-wrap:anywhere}.row span{flex:1;min-width:0}.row button{padding:4px 8px;border:0;font-size:19px}.row .check{border:1px solid #86a49b;border-radius:50%;width:25px;height:25px;padding:0;flex:none}.done span{text-decoration:line-through;color:#647971}em{font:13px Arial;background:#eff3ed;padding:6px 9px;border-radius:9px;white-space:nowrap}strong{font-size:12px;color:#a43e1f;display:block}#source{margin-top:20px;font-size:14px}#source button,footer button{font-size:13px;padding:8px}#budget{font-size:15px}progress{display:block;width:100%;height:8px;accent-color:#257161;margin:14px 0 22px}h3{font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase;margin:23px 0 0;color:#526a63}footer{margin:17px 0}#tip{background:#fff4df;padding:12px;border-radius:10px}a{color:inherit}
+@media(max-width:780px){main{grid-template-columns:1fr}body{padding:0 13px 30px}.hero{padding:22px;min-height:245px}.hero svg{height:55%}.hero:before{background:linear-gradient(#ffe2b7 45%,transparent 73%)}.hero div{max-width:300px}section{padding:19px}header{font-size:18px;height:68px}nav button{padding:7px 10px}}
+</style>
+<header><div><b style="color:#d45d2c;font-size:26px">☀</b> <b>EraVella</b> Daylight</div><nav><button id=en>EN</button><button id=es>ES</button></nav></header>
+<div class=hero><svg viewBox="0 0 800 240" aria-hidden=true>
+<circle cx="570" cy="133" r="108" fill="#ffdb94"/><circle cx="570" cy="133" r="72" fill="#fff5ce"/>
+<path fill="#ef986b" d="M0 145 Q150 80 300 152T600 147T820 130V250H0"/>
+<path fill="#bb6952" d="M160 250 Q330 95 433 151T690 146L800 108V250"/>
+<path fill="#ffca89" d="M300 177H800V250H300"/>
+<path fill="#fff1c6" d="M505 182h130l-90 5 73 4-110 3 73 5-48 5 79 10H475l75-12-40-4 63-7z"/>
+<path fill="#437670" d="M0 178Q187 79 365 165L502 210Q666 180 800 116V250H0"/>
+<path fill="#174943" d="M130 250Q252 137 430 200T800 163V250"/>
+<path fill="none" stroke="#423b31" stroke-width="2.3" d="M406 65q10 -5 18 3q5 -10 15 -10M457 45q6 -2 12 3q3 -6 10 -7"/>
+</svg><div><small id=date></small><h1 id=title></h1><div id=sub></div></div></div>
+<main><section><h2 id=inbox></h2><form><input required maxlength=160 id=task autocomplete=off><button class=primary id=add></button></form><p id=help></p><div id=list></div><div id=source></div></section>
+<section><div class=line><h2 style="margin:0" id=focus></h2><select id=budget aria-label="Minutes / Minutos"></select></div>
+<p id=summary aria-live=polite></p><progress id=meter></progress><div id=plan></div><p id=tip></p><button id=save></button></section></main>
+<footer class=line><span id=privacy></span><button id=reset></button></footer>
+<script>
+/*PLANNER*/
+const $=id=>document.getElementById(id)
+let spanish=false,feed=null,tasks=[],sample=true,seq=0
+const tr=(a,b)=>spanish?b:a
+const el=(tag,value,cls='')=>{const node=document.createElement(tag);node.textContent=value;node.className=cls;return node}
+function button(label,fn,cls=''){let b=el('button',label,cls);b.onclick=fn;return b}
+const examples=[['Send proposal today · 25 min','Enviar propuesta hoy · 25 min'],['Call the dentist · 10 min','Llamar al dentista · 10 min'],['Practice Spanish · 15 min','Practicar español · 15 min'],['Review budget · 30 min','Revisar gastos · 30 min']]
+function demo(){tasks=examples.map((pair,i)=>({id:++seq,pair,title:tr(...pair)}));sample=true;render()}
+for(const n of [15,30,45,60,90,120])$('budget').add(new Option(n+' min',n))
+$('budget').value=60
+$('budget').onchange=render
+$('en').onclick=()=>{spanish=false;render()}
+$('es').onclick=()=>{spanish=true;render()}
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const title=$('task').value.trim()
+ if(!title)return
+ tasks.push({id:++seq,title});$('task').value='';render();$('task').focus()
+}
+function render(){
+ document.documentElement.lang=spanish?'es-MX':'en'
+ for(const lang of ['en','es']){$(lang).className=(lang===tr('en','es'))?'on':'';$(lang).setAttribute('aria-pressed',!!$(lang).className)}
+ $('date').textContent=new Date().toLocaleDateString(tr('en-US','es-MX'),{weekday:'long',month:'long',day:'numeric'})
+ $('title').textContent=tr('Find your focus.','Elige tu prioridad.')
+ $('sub').textContent=tr('One small plan for the time you have.','Un plan sencillo para el tiempo que tienes.')
+ $('inbox').textContent=tr('My tasks','Mis tareas')
+ $('task').placeholder=tr('Write a report 20 min','Preparar informe 20 min')
+ $('task').setAttribute('aria-label',tr('New task','Nueva tarea'))
+ $('add').textContent=tr('Add','Agregar')
+ $('help').textContent=tr('Use “today” or “hoy” for priority. Allow 15 min by default.','Usa “hoy” o “today” para dar prioridad. Se asignan 15 min por defecto.')
+ $('focus').textContent=tr('Focus plan','Mi plan')
+ $('save').textContent=tr('↓  Save plan','↓  Guardar plan')
+ $('privacy').textContent=tr('Session only · Your entries stay in this tab. Save before refreshing.','Solo esta sesión · Tus datos se quedan en esta pestaña. Guarda antes de recargar.')
+ $('reset').textContent=tr('Load examples','Cargar ejemplos')
+ $('list').replaceChildren()
+ for(const t of tasks){
+   if(t.pair)t.title=tr(...t.pair)
+   const r=el('div','','row'+(t.done?' done':''))
+   const x=button('×',()=>{tasks=tasks.filter(a=>a!==t);render()})
+   x.setAttribute('aria-label',tr('Remove ','Quitar ')+t.title)
+   r.append(el('span',t.title),x);$('list').append(r)
+ }
+ const s=$('source');s.replaceChildren()
+ if(sample&&tasks.some(t=>t.pair))s.append(button(tr('Remove examples','Quitar ejemplos'),()=>{tasks=tasks.filter(t=>!t.pair);sample=false;render()}))
+ if(feed){
+   s.append(el('p','GitHub · '+feed.repo+' · '+feed.tasks.length+' issues'))
+   const fresh=feed.tasks.filter(t=>!tasks.some(a=>a.id===t.id))
+   if(fresh.length)s.append(button(tr('Import issues','Importar incidencias'),()=>{tasks.push(...fresh.map(t=>({...t})));render()}))
+ }else s.append(el('p',tr('Offline mode · GitHub disconnected','Modo local · GitHub sin conexión')))
+ const total=+$('budget').value,{now,later,minutes}=plan(tasks,total)
+ $('summary').textContent=(total-minutes)+' / '+total+' min · '+tasks.filter(t=>t.done).length+tr(' completed',' completadas')
+ $('meter').max=total;$('meter').value=total-minutes
+ $('plan').replaceChildren()
+ for(const group of [now,later,tasks.filter(t=>t.done)]){
+  if(!group.length)continue
+  $('plan').append(el('h3',group===now?tr('Start here','Empieza aquí'):group===later?tr('Save for later','Para después'):tr('Completed','Completadas')))
+  for(const t of group){
+    const r=el('div','','row'+(t.done?' done':''))
+    const c=button(t.done?'✓':'',()=>{tasks.find(a=>a.id===t.id).done=!t.done;render()},'check')
+    c.setAttribute('aria-label',tr('Toggle ','Marcar ')+t.title);c.setAttribute('aria-pressed',!!t.done)
+    const name=el('span',t.title.replace(/\s*·?\s*\b[1-9]\d{0,2}\s*(?:m|min|minutos?|minutes?)$/i,'')||t.title)
+    if(t.urgent)name.prepend(el('strong',tr('Priority','Prioridad')))
+    if(t.number){const a=el('a',' #'+t.number);a.href='https://github.com/'+feed.repo+'/issues/'+t.number;a.target='_blank';a.rel='noreferrer';name.append(a)}
+    r.append(c,name);if(!t.done)r.append(el('em',t.duration+' min'));$('plan').append(r)
+  }
+ }
+ $('tip').textContent=later.some(t=>t.urgent)?tr('A priority task needs more time. Increase your budget or split it.','Una prioridad necesita más tiempo. Amplía el tiempo o divide la tarea.'):later.length?tr('Priority first, then shorter tasks. The rest need a longer block.','Primero lo urgente y luego las tareas cortas. Las demás necesitan más tiempo.'):now.length?tr('Everything fits. Time left: ','Todo cabe. Tiempo libre: ')+minutes+' min':tr('All clear. Add a task to begin.','Todo listo. Agrega una tarea para empezar.')
+}
+$('save').onclick=()=>{
+ const a=el('a','');a.download='EraVella-Daylight.txt'
+ a.href=URL.createObjectURL(new Blob(['EraVella Daylight • '+$('date').innerText+'\n'+$('summary').innerText+'\n'+$('plan').innerText],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('reset').onclick=()=>{if(!tasks.length||confirm(tr('Replace this list with examples?','¿Reemplazar la lista con ejemplos?')))demo()}
+demo()
+if(location.protocol.startsWith('http'))fetch('/issues.json').then(r=>r.json()).then(data=>{feed=data;render()}).catch(()=>{})
+</script></html>
