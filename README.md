@@ -27,7 +27,7 @@ Use Node 22 or later. No dependencies are required.
     node test.js
     node server.js
 
-Visit http://localhost:8080. Without PUBLIC_REPO the service uses local tasks. Regenerate index.html after editing template.html or planner.js. The static demo is an independent export.
+Visit http://localhost:8080. Without PUBLIC_REPO the service uses local tasks. Run node build.js after editing template.html or planner.js. The same command rebuilds docs/index.html with a fixed public sample and network requests disabled.
 
 ## Run with a Sprites 2 connector
 
