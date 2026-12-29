@@ -22,3 +22,8 @@ async function test(){
  console.log('Planner and mock gateway tests passed')
 }
 test()
+const batch=(...titles)=>titles.map(title=>({title}))
+assert.deepEqual(plan(batch('A 10m','B 15m','C 15m'),30).now.map(t=>t.title),['B 15m','C 15m'])
+assert.equal(plan(batch('A 30m','B hoy 10 min'),30).now[0].title,'B hoy 10 min')
+assert.equal(plan(batch('a 5 min'),60).minutes,55)
+assert.equal(plan(batch('Urgent 30m','Hoy 10m','Urgente 15m'),30).now.length,2)

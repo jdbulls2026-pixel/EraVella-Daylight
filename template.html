@@ -3,6 +3,25 @@
 *{box-sizing:border-box}body{margin:auto;background:#f7f6ef;color:#173b37;font:16px Arial,sans-serif;max-width:1130px;padding:0 25px 50px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:81px;font-size:21px;letter-spacing:-.6px}b{font-weight:700}button,select,input{font:inherit;color:inherit;border:1px solid #ced7cf;background:#fff;border-radius:12px;padding:11px;cursor:pointer}button:hover{background:#e5efe8}button.on,.primary{background:#164940;color:white;border-color:#164940}.primary:hover{background:#256458}nav{gap:2px;background:#e5eae3;padding:4px;border-radius:12px}nav button{font:bold 13px Arial;background:none;padding:8px 13px;border:0;border-radius:9px}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(#ffc298,#ffe1ae);padding:40px 38px;min-height:217px}.hero svg{position:absolute;right:0;bottom:0;height:100%;mask-image:linear-gradient(90deg,transparent,#000 32%);z-index:-1}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#ffe7c1 20%,transparent 65%);z-index:0}.hero div{position:relative}h1{font:normal clamp(42px,5vw,63px)/1 Georgia;letter-spacing:-2px;margin:14px 0}small,label{font:bold 12px Arial;letter-spacing:1.3px;text-transform:uppercase}main{display:grid;grid-template-columns: .85fr 1.25fr;gap:22px;margin-top:22px}section{background:white;padding:26px;border-radius:23px;border:1px solid #e1e5dc;min-width:0}h2{font:normal 29px Georgia;margin:0 0 17px}p,footer{font-size:14px;color:#526a63;line-height:1.55}form{display:flex;gap:7px}input{width:100%;min-width:0;cursor:text}.row{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #ebede8;line-height:1.4;overflow-wrap:anywhere}.row span{flex:1;min-width:0}.row button{padding:4px 8px;border:0;font-size:19px}.row .check{border:1px solid #86a49b;border-radius:50%;width:25px;height:25px;padding:0;flex:none}.done span{text-decoration:line-through;color:#647971}em{font:13px Arial;background:#eff3ed;padding:6px 9px;border-radius:9px;white-space:nowrap}strong{font-size:12px;color:#a43e1f;display:block}#source{margin-top:20px;font-size:14px}#source button,footer button{font-size:13px;padding:8px}#budget{font-size:15px}progress{display:block;width:100%;height:8px;accent-color:#257161;margin:14px 0 22px}h3{font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase;margin:23px 0 0;color:#526a63}footer{margin:17px 0}#tip{background:#fff4df;padding:12px;border-radius:10px}a{color:inherit}
 @media(max-width:780px){main{grid-template-columns:1fr}body{padding:0 13px 30px}.hero{padding:22px;min-height:245px}.hero svg{height:55%}.hero:before{background:linear-gradient(#ffe2b7 45%,transparent 73%)}.hero div{max-width:300px}section{padding:19px}header{font-size:18px;height:68px}nav button{padding:7px 10px}}
+
+header{height:68px}.hero{padding:30px 36px;min-height:184px}
+h1{font-size:clamp(42px,5vw,56px);margin:12px 0}
+.hero svg{mask-image:linear-gradient(90deg,transparent,#000 36%)}
+section{padding:23px}.row{padding:10px 0}#help,#summary{margin:10px 0}
+#source{background:#f0f5f1;padding:14px;border-radius:15px;margin:14px 0 4px;overflow-wrap:anywhere}
+#source p{margin:4px 0 8px;font-size:13px}#source select{min-width:0;width:100%;font-size:14px;padding:10px 6px}
+#source button{flex:none;padding:10px;font-weight:bold}
+#examples button{font-size:13px;border:0;text-decoration:underline;padding:10px 0;color:#536a62}
+#examples button:hover{background:none;color:#173b37}
+.row .check{width:29px;height:29px}.check:hover,.check[aria-pressed=true]{background:#164940;color:white}
+#plan .row{padding:12px 0}#plan a{color:#196354;font-weight:bold}
+#save{color:white;background:#164940;padding:11px 20px}#save:hover{background:#286657}
+progress{height:11px;border:none;appearance:none;border-radius:10px;overflow:hidden;background:#eaf0eb}
+progress::-webkit-progress-bar{background:#eaf0eb}progress::-webkit-progress-value{background:#398774;border-radius:10px}
+#tip{line-height:1.45}#jump{display:none}
+@media(max-width:780px){.hero{min-height:232px;padding:20px}.hero svg{height:51%}section{padding:17px}
+#jump{display:block;text-align:center;margin-top:12px;font-size:15px}footer{align-items:start;flex-wrap:wrap}
+h1{font-size:38px}h2{font-size:26px}#sub{max-width:280px;line-height:1.35}#source .line{gap:6px}#plan .row{gap:7px}}
 </style>
 <header><div><b style="color:#d45d2c;font-size:26px">☀</b> <b>EraVella</b> Daylight</div><nav><button id=en>EN</button><button id=es>ES</button></nav></header>
 <div class=hero><svg viewBox="0 0 800 240" aria-hidden=true>
@@ -15,14 +34,14 @@
 <path fill="#174943" d="M130 250Q252 137 430 200T800 163V250"/>
 <path fill="none" stroke="#423b31" stroke-width="2.3" d="M406 65q10 -5 18 3q5 -10 15 -10M457 45q6 -2 12 3q3 -6 10 -7"/>
 </svg><div><small id=date></small><h1 id=title></h1><div id=sub></div></div></div>
-<main><section><h2 id=inbox></h2><form><input required maxlength=160 id=task autocomplete=off><button class=primary id=add></button></form><p id=help></p><div id=list></div><div id=source></div></section>
-<section><div class=line><h2 style="margin:0" id=focus></h2><select id=budget aria-label="Minutes / Minutos"></select></div>
+<main><section><h2 id=inbox></h2><form><input required maxlength=160 id=task autocomplete=off><button class=primary id=add></button></form><p id=help></p><div id=source></div><a id=jump href="#focus"></a><div id=list></div><div id=examples></div></section>
+<section><div class=line><h2 style="margin:0" id=focus tabindex=-1></h2><select id=budget aria-label="Minutes / Minutos"></select></div>
 <p id=summary aria-live=polite></p><progress id=meter></progress><div id=plan></div><p id=tip></p><button id=save></button></section></main>
 <footer class=line><span id=privacy></span><button id=reset></button></footer>
 <script>
 /*PLANNER*/
 const $=id=>document.getElementById(id)
-let spanish=false,feed=null,tasks=[],sample=true,seq=0
+let chosen='',spanish=false,feed=null,tasks=[],sample=true,seq=0
 const tr=(a,b)=>spanish?b:a
 const el=(tag,value,cls='')=>{const node=document.createElement(tag);node.textContent=value;node.className=cls;return node}
 function button(label,fn,cls=''){let b=el('button',label,cls);b.onclick=fn;return b}
@@ -44,12 +63,12 @@ function render(){
  for(const lang of ['en','es']){$(lang).className=(lang===tr('en','es'))?'on':'';$(lang).setAttribute('aria-pressed',!!$(lang).className)}
  $('date').textContent=new Date().toLocaleDateString(tr('en-US','es-MX'),{weekday:'long',month:'long',day:'numeric'})
  $('title').textContent=tr('Find your focus.','Elige tu prioridad.')
- $('sub').textContent=tr('One small plan for the time you have.','Un plan sencillo para el tiempo que tienes.')
+ $('sub').textContent=tr('Fit GitHub issues and daily tasks into one plan.','Organiza tus tareas y pendientes de GitHub.')
  $('inbox').textContent=tr('My tasks','Mis tareas')
  $('task').placeholder=tr('Write a report 20 min','Preparar informe 20 min')
  $('task').setAttribute('aria-label',tr('New task','Nueva tarea'))
  $('add').textContent=tr('Add','Agregar')
- $('help').textContent=tr('Use “today” or “hoy” for priority. Allow 15 min by default.','Usa “hoy” o “today” para dar prioridad. Se asignan 15 min por defecto.')
+ $('help').textContent=tr('Type “today” or “hoy” for priority. Tasks default to 15 min.','Usa “hoy” o “today” para dar prioridad. Se asignan 15 min por defecto.')
  $('focus').textContent=tr('Focus plan','Mi plan')
  $('save').textContent=tr('↓  Save plan','↓  Guardar plan')
  $('privacy').textContent=tr('Session only · Your entries stay in this tab. Save before refreshing.','Solo esta sesión · Tus datos se quedan en esta pestaña. Guarda antes de recargar.')
@@ -62,15 +81,32 @@ function render(){
    x.setAttribute('aria-label',tr('Remove ','Quitar ')+t.title)
    r.append(el('span',t.title),x);$('list').append(r)
  }
+ $('jump').textContent=tr('View plan ↓','Ver plan ↓')
  const s=$('source');s.replaceChildren()
- if(sample&&tasks.some(t=>t.pair))s.append(button(tr('Remove examples','Quitar ejemplos'),()=>{tasks=tasks.filter(t=>!t.pair);sample=false;render()}))
+ $('examples').replaceChildren()
+ if(sample&&tasks.some(t=>t.pair))$('examples').append(button(tr('Remove examples','Quitar ejemplos'),()=>{tasks=tasks.filter(t=>!t.pair);sample=false;render()}))
  if(feed){
-   s.append(el('p','GitHub · '+feed.repo+' · '+feed.tasks.length+' issues'))
+   s.append(el('b','GitHub · '+feed.repo))
    const fresh=feed.tasks.filter(t=>!tasks.some(a=>a.id===t.id))
-   if(fresh.length)s.append(button(tr('Import issues','Importar incidencias'),()=>{tasks.push(...fresh.map(t=>({...t})));render()}))
- }else s.append(el('p',tr('Offline mode · GitHub disconnected','Modo local · GitHub sin conexión')))
+   const stamp=new Date(feed.at).toLocaleDateString(document.documentElement.lang,{month:'short',day:'numeric'})
+   s.append(el('p',(feed.archived?tr('Saved sample','Ejemplo guardado'):tr('Via Fly Sprites','Desde Fly Sprites'))+' · '+stamp+' · '+fresh.length+tr(' available',' disponibles')))
+   if(fresh.length){
+     const line=el('div','','line'),pick=el('select','')
+     pick.id='issue';pick.setAttribute('aria-label',tr('Choose an issue','Elige una incidencia'))
+     for(const t of fresh)pick.add(new Option('#'+t.number+' '+t.title,t.id))
+     pick.add(new Option(tr('All remaining issues','Todas las pendientes'),'*'))
+     if([...pick.options].some(o=>o.value===chosen))pick.value=chosen
+     pick.onchange=()=>{chosen=pick.value;pick.title=pick.selectedOptions[0].text}
+     pick.title=pick.selectedOptions[0].text
+     line.append(pick,button(tr('Import','Importar'),()=>{
+       tasks.push(...fresh.filter(t=>t.id===pick.value||pick.value==='*').map(t=>({...t})))
+       chosen='';render()
+     },'primary'))
+     s.append(line)
+   }
+ }else s.append(el('b',tr('Local plan · No GitHub feed','Plan local · Sin GitHub')))
  const total=+$('budget').value,{now,later,minutes}=plan(tasks,total)
- $('summary').textContent=(total-minutes)+' / '+total+' min · '+tasks.filter(t=>t.done).length+tr(' completed',' completadas')
+ $('summary').textContent=(total-minutes)+' / '+total+tr(' min planned · ',' min planeados · ')+tasks.filter(t=>t.done).length+tr(' completed',' completadas')
  $('meter').max=total;$('meter').value=total-minutes
  $('plan').replaceChildren()
  for(const group of [now,later,tasks.filter(t=>t.done)]){
@@ -86,13 +122,20 @@ function render(){
     r.append(c,name);if(!t.done)r.append(el('em',t.duration+' min'));$('plan').append(r)
   }
  }
- $('tip').textContent=later.some(t=>t.urgent)?tr('A priority task needs more time. Increase your budget or split it.','Una prioridad necesita más tiempo. Amplía el tiempo o divide la tarea.'):later.length?tr('Priority first, then shorter tasks. The rest need a longer block.','Primero lo urgente y luego las tareas cortas. Las demás necesitan más tiempo.'):now.length?tr('Everything fits. Time left: ','Todo cabe. Tiempo libre: ')+minutes+' min':tr('All clear. Add a task to begin.','Todo listo. Agrega una tarea para empezar.')
+ $('tip').textContent=later.some(t=>t.urgent)?tr('A priority task needs more time. Increase your budget or split it.','Una prioridad necesita más tiempo. Amplía el tiempo o divide la tarea.'):later.length?tr('Priorities first. Daylight fills the remaining time with tasks that fit.','Primero lo urgente. Daylight aprovecha el tiempo restante con tareas que caben.'):now.length?tr('Everything fits. Time left: ','Todo cabe. Tiempo libre: ')+minutes+' min':tr('All clear. Add a task to begin.','Todo listo. Agrega una tarea para empezar.')
 }
 $('save').onclick=()=>{
+ const lines=['EraVella Daylight • '+$('date').innerText,$('summary').innerText]
+ for(const row of $('plan').children){
+   if(row.tagName==='H3'){lines.push('',row.innerText);continue}
+   const link=row.querySelector('a')
+   lines.push((row.classList.contains('done')?'[x] ':'[ ] ')+row.querySelector('span').innerText.replaceAll('\n',' ')+' '+(row.querySelector('em')?.innerText||''))
+   if(link)lines.push('    '+link.href)
+ }
  const a=el('a','');a.download='EraVella-Daylight.txt'
- a.href=URL.createObjectURL(new Blob(['EraVella Daylight • '+$('date').innerText+'\n'+$('summary').innerText+'\n'+$('plan').innerText],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('reset').onclick=()=>{if(!tasks.length||confirm(tr('Replace this list with examples?','¿Reemplazar la lista con ejemplos?')))demo()}
 demo()
-if(location.protocol.startsWith('http'))fetch('/issues.json').then(r=>r.json()).then(data=>{feed=data;render()}).catch(()=>{})
+if(!feed && location.protocol.startsWith('http'))fetch('/issues.json').then(r=>r.json()).then(data=>{feed=data;render()}).catch(()=>{})
 </script></html>
